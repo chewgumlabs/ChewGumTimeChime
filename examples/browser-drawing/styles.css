@@ -1,0 +1,163 @@
+:root {
+  color-scheme: dark;
+  --black: #050505;
+  --blue: #0000aa;
+  --cyan: #55ffff;
+  --yellow: #ffff55;
+  --magenta: #aa00aa;
+  --red: #ff5555;
+  --white: #ffffff;
+  --teal: #00aaaa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  background: var(--blue);
+  font: 16px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.app {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  color: var(--white);
+  background: var(--teal);
+  border: 2px solid var(--yellow);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1,
+legend,
+.readout {
+  color: var(--yellow);
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+}
+
+.modes label {
+  display: grid;
+  min-height: 40px;
+}
+
+.modes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modes span,
+.note-strip span,
+button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--white);
+}
+
+.modes span {
+  padding: 8px;
+  color: var(--cyan);
+  background: var(--black);
+  text-align: center;
+}
+
+.modes input:checked + span,
+button:hover,
+button:focus-visible {
+  color: var(--black);
+  background: var(--yellow);
+}
+
+.stage {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+}
+
+#stroke-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    linear-gradient(rgba(85, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85, 255, 255, 0.12) 1px, transparent 1px),
+    var(--black);
+  background-size: 32px 32px;
+  outline: 1px solid var(--cyan);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.note-strip {
+  min-height: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.note-strip span {
+  min-width: 3.5rem;
+  padding: 3px 6px;
+  color: var(--black);
+  background: var(--yellow);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+}
+
+button {
+  min-width: 8rem;
+  min-height: 32px;
+  padding: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--yellow);
+  background: var(--magenta);
+}
+
+.readout {
+  min-height: 1.4em;
+}
+
+@media (max-width: 620px) {
+  .modes {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    flex: 1 1 100%;
+  }
+}

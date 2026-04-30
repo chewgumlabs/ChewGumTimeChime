@@ -1,0 +1,39 @@
+{
+  "name": "@chewgum/time-chime",
+  "version": "0.1.0",
+  "description": "A small browser harness for comparing stroke smoothing algorithms through timed chimes.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./audio": "./src/audio.js",
+    "./pitch": "./src/pitch.js",
+    "./scheduler": "./src/scheduler.js",
+    "./smoothing": "./src/smoothing.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "src",
+    "examples/browser-drawing",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/core.test.js"
+  },
+  "license": "MIT",
+  "author": "Shane Curry",
+  "homepage": "https://shanecurry.com/lab/toys/chewgum-time-chime/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chewgumlabs/ChewGumTimeChime.git"
+  },
+  "keywords": [
+    "web-audio",
+    "stroke-smoothing",
+    "drawing",
+    "sonification",
+    "smoothing-algorithms",
+    "interactive-audio",
+    "esm"
+  ]
+}

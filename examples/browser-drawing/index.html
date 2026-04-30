@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChewGum Time Chime Browser Drawing Example</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>ChewGum Time Chime</h1>
+        <p>
+          Draw in the field. The cyan path is the raw pointer trace; the yellow
+          path is the selected smoothing rule trailing behind it. Chimes fire
+          from the smoothed path.
+        </p>
+
+        <fieldset class="modes" aria-label="Smoothing algorithm">
+          <legend>Smoothing Algorithm</legend>
+          <label>
+            <input type="radio" name="mode" value="point" checked>
+            <span>1/10 Point</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="clocked">
+            <span>Clocked Bands</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="drag">
+            <span>Heavy Drag</span>
+          </label>
+        </fieldset>
+
+        <div class="stage">
+          <canvas id="stroke-canvas" width="960" height="360" aria-label="Draw a stroke to hear smoothed path notes"></canvas>
+          <div class="note-strip" id="note-strip" aria-live="polite">
+            <span>Audio dormant</span>
+          </div>
+        </div>
+
+        <form class="controls">
+          <button type="button" id="arm">Arm Sound</button>
+          <button type="button" id="seed">Seed Curve</button>
+          <button type="button" id="clear">Clear</button>
+        </form>
+
+        <p class="readout" id="readout" aria-live="polite">
+          Press and draw. The first pointer gesture can arm audio.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

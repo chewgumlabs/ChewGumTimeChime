@@ -24,13 +24,18 @@ bars. The air phrase rests until the next low-phrase loop boundary, then
 starts again. Pointer samples remain in the page runtime only; this is not a
 recorded stroke dataset.
 
-## Public Lab Page
+## Public Lab Pages
 
-The canonical public writeup and live toy are here:
+The canonical public tool note is here:
+
+https://shanecurry.com/lab/tools/chewgum-time-chime/
+
+The live toy is here:
 
 https://shanecurry.com/lab/toys/chewgum-time-chime/
 
-That page is the citation surface. This repo is the small reusable extraction.
+The tool note is the repo-backed citation surface. The toy is the experiential
+surface. This repo is the small reusable extraction.
 
 ## Install
 
